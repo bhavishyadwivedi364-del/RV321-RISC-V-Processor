@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RV321 Assembler</title>
+<style>
+:root{--bg:#0a0f1d;--panel:#131b2d;--panel2:#0c1322;--line:#2a3650;--text:#edf2fb;--muted:#9eabc2;--green:#a3e635;--blue:#62d6ff;--red:#ff7b8b;--yellow:#ffd166}
+*{box-sizing:border-box}
+html,body{min-height:100%;width:100%;margin:0;overflow-x:hidden;overflow-y:auto}
+body{display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{flex:0 0 auto;height:68px;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(100deg,#17223a,#0c1322);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:var(--green);color:#18230b;font-weight:900;font-size:17px}.brand h1{margin:0;font-size:19px}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px}.pill{border:1px solid #3b4b68;border-radius:999px;padding:7px 11px;color:#c6d4e9;font-size:11px}
+main{flex:1 0 auto;min-height:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px;overflow:visible}
+.panel{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panelhead{flex:0 0 auto;min-height:62px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.row button{margin:0}
+h2{margin:0;font-size:15px}.muted{color:var(--muted);font-size:12px}.headleft{min-width:0}.headleft .muted{margin-top:3px}
+button,select,input{font:inherit}button{padding:8px 10px;background:#202b41;color:var(--text);border:1px solid #3b4964;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}button:hover{filter:brightness(1.13)}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--green);border-color:var(--green);color:#17220a}button.blue{background:#18334a;border-color:#2d5c79}
+select,input{background:#0b1220;color:var(--text);border:1px solid #34415c;border-radius:7px;padding:8px;font-size:13px}
+.editorgrid{flex:1;min-height:0;display:grid;grid-template-columns:44px minmax(0,1fr);background:var(--panel2);overflow:hidden}
+#lineNums{margin:0;padding:12px 7px;text-align:right;color:#66758f;border-right:1px solid var(--line);font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:hidden;user-select:none}
+#source{display:block;width:100%;height:100%;min-height:0;resize:none;overflow:auto;padding:12px 13px;background:transparent;color:#e5edfc;border:0;outline:none;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;white-space:pre}
+.actions{flex:0 0 auto;display:flex;gap:7px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--line)}
+.help{flex:0 0 auto;max-height:78px;overflow:auto;padding:8px 11px;color:var(--muted);font-size:10px;line-height:1.45;border-top:1px solid var(--line)}
+.right{min-height:0;display:grid;grid-template-rows:minmax(330px,1fr) minmax(370px,1fr);gap:14px;overflow:visible}
+.basebox{display:flex;align-items:center;gap:6px}.basebox label{font-size:10px;color:var(--muted)}#baseAddress{width:80px}
+.status{flex:0 0 auto;padding:9px 13px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}.status.good{color:var(--green)}.status.bad{color:var(--red)}.status.warn{color:var(--yellow)}
+.tabs{flex:0 0 auto;display:flex;gap:3px;padding:6px 9px;border-bottom:1px solid var(--line)}.tab{border-color:transparent;background:transparent;color:var(--muted);padding:7px 9px}.tab.active{color:var(--green);background:#202b3e;border-color:#35445d}
+.tabbody{display:none;flex:1;min-height:0;overflow:hidden}.tabbody.active{display:flex;flex-direction:column}.tablewrap{flex:1;min-height:0;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #27334a;white-space:nowrap}th{position:sticky;top:0;background:#182238;color:#a7b5cd;z-index:1}td code{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#dbe6f9}td .hex{color:var(--green);font-weight:800}.empty{text-align:center;padding:25px;color:var(--muted)}
+#messages{padding:12px;overflow:auto;white-space:pre-wrap;color:var(--red);font:11px/1.5 ui-monospace,Consolas,monospace}
+.outputbody{flex:1;min-height:0;padding:9px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overflow-x:hidden}#memOutput{flex:0 0 92px;height:92px;min-height:92px;width:100%;resize:vertical;overflow:auto;background:#080e19;color:#c4fa90;border:1px solid #2d3b54;border-radius:8px;padding:10px;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.outactions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.outactions .muted{margin-left:auto}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);padding:8px;gap:8px}.panelhead{padding:8px}.right{gap:8px}}
+@media(max-width:900px){header{height:58px;padding:7px 10px}.brand h1{font-size:15px}.brand p,.pill{display:none}main{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);padding:7px;gap:7px}.panelhead{padding:7px}.help{max-height:55px}.actions{padding:6px}.actions button{padding:6px 7px}.right{gap:7px}}
+@media(max-width:650px){header{height:auto;min-height:56px}main{display:flex;flex-direction:column;overflow:visible;flex:none;min-height:0}.panel{min-height:450px}.editorgrid{height:45vh;min-height:280px;flex:none}.right{display:flex;flex-direction:column;overflow:visible}.right>.panel:first-child{height:60vh;min-height:400px}.right>.panel:last-child{height:auto;min-height:370px}.help{max-height:80px}.vivadoRow{flex-wrap:wrap}}
+.vivadoStatusGood{color:var(--green)!important}.vivadoStatusBad{color:var(--red)!important}\n.vivadoBox{flex:0 0 auto;display:flex;flex-direction:column;gap:7px;padding-top:2px}.vivadoBox strong{font-size:14px}.vivadoRow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.vivadoRow label{font-size:12px;color:var(--muted)}#bridgeUrl{width:170px;max-width:100%}#vivadoStatus{font-size:12px;line-height:1.4;overflow-wrap:anywhere;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">RV</div><div><h1>RV321 Assembler</h1><p>Write assembly · generate machine code · export program.mem</p></div></div>
+</header>
+<main>
+  <section class="panel">
+    <div class="panelhead"><div class="headleft"><h2>Assembly source</h2><div class="muted">Write instructions, labels and comments here</div></div><div class="row"><button id="exampleBtn">Example</button><button id="clearBtn">Clear</button><input id="uploadAsm" type="file" accept=".s,.S,.asm,.ASM,.txt,.src,.riscv,.lst,.hex,.mem,text/plain" hidden><button id="uploadBtn">Upload File</button></div></div>
+    <div class="editorgrid"><pre id="lineNums">1</pre><textarea id="source" spellcheck="false" aria-label="Assembly source"></textarea></div>
+    <div class="actions"><button class="primary" id="assembleBtn">⚙ Assemble</button><button id="copyHexBtn" disabled>Copy hex</button><button id="downloadMemBtn" disabled>Download program.mem</button><button id="downloadLstBtn" disabled>Download listing</button></div>
+
+  </section>
+  <div class="right">
+    <section class="panel">
+      <div class="panelhead"><div class="headleft"><h2>Machine code</h2><div class="muted">Hex words, addresses and decoded source</div></div><div class="basebox"><label for="baseAddress">Base address</label><input id="baseAddress" value="0" title="Use 0 for your current Verilog instruction memory"></div></div>
+      <div id="status" class="status">Ready. Click Assemble to generate machine code.</div>
+      <div class="tabs"><button class="tab active" data-tab="machine">Hex output</button><button class="tab" data-tab="binary">Binary fields</button><button class="tab" data-tab="labels">Labels</button><button class="tab" data-tab="messages">Errors</button></div>
+      <div id="tab-machine" class="tabbody active"><div class="tablewrap"><table><thead><tr><th>Address</th><th>Machine code</th><th>Assembly</th><th>Line</th></tr></thead><tbody id="machineRows"><tr><td colspan="4" class="empty">Assemble a program to see output.</td></tr></tbody></table></div></div>
+      <div id="tab-binary" class="tabbody"><div class="tablewrap"><table><thead><tr><th>Address</th><th>32-bit binary</th><th>Format</th><th>Fields</th></tr></thead><tbody id="binaryRows"><tr><td colspan="4" class="empty">No output yet.</td></tr></tbody></table></div></div>
+      <div id="tab-labels" class="tabbody"><div class="tablewrap"><table><thead><tr><th>Label</th><th>Address</th></tr></thead><tbody id="labelRows"><tr><td colspan="2" class="empty">No labels yet.</td></tr></tbody></table></div></div>
+      <div id="tab-messages" class="tabbody"><div id="messages">No errors.</div></div>
+    </section>
+    <section class="panel">
+      <div class="panelhead"><div class="headleft"><h2>program.mem</h2><div class="muted">One 8-digit hex word per line; no addresses or comments</div></div><button id="selectMemBtn">Select all</button></div>
+      <div class="outputbody"><textarea id="memOutput" readonly spellcheck="false" placeholder="Assemble your program to generate program.mem contents"></textarea><div class="outactions"><button class="primary" id="copyMemBtn" disabled>Copy program.mem</button><button id="downloadHexBtn" disabled>Download .hex</button></div><div class="vivadoBox"><strong>Vivado connection</strong><div class="muted">Start the Windows connector and load the Tcl bridge in Vivado before using this.</div><div class="vivadoRow"><label for="bridgeUrl">Connector URL</label><input id="bridgeUrl" value="http://127.0.0.1:8765" aria-label="Local connector URL"></div><div class="vivadoRow"><button class="blue" id="testVivadoBtn">Test connection</button><button class="primary" id="sendVivadoBtn" disabled>Update program.mem &amp; Run Simulation</button></div><div id="vivadoStatus" aria-live="polite">Not connected. Assemble valid code first, then test the connection.</div></div></div>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const example=`# Test program for the custom single-cycle CPU
+# Expected: x1=10, x2=5, x3=15, x4=5, x5=0, x6=15
+.text
+_start:
+    addi x1, x0, 10
+    addi x2, x0, 5
+    add  x3, x1, x2
+    sub  x4, x1, x2
+    and  x5, x1, x2
+    or   x6, x1, x2
+`;
+let lastResult=null;
+function updateLines(){let n=$("source").value.split("\n").length;$("lineNums").textContent=Array.from({length:n},(_,i)=>i+1).join("\n");}
+$("source").addEventListener("input",()=>{
+  updateLines();
+  // Invalidate previously assembled output whenever source changes.
+  lastResult=null;
+  ["copyHexBtn","downloadMemBtn","downloadLstBtn","copyMemBtn","downloadHexBtn"].forEach(id=>$(id).disabled=true);
+  updateVivadoButton();
+  $("status").className="status warn";
+  $("status").textContent="Assembly source changed. Click Assemble before sending to Vivado.";
+});
+$("source").addEventListener("scroll",()=>{$("lineNums").scrollTop=$("source").scrollTop});
+$("exampleBtn").onclick=()=>{$("source").value=example;$("source").dispatchEvent(new Event("input"));};
+$("clearBtn").onclick=()=>{$("source").value="";$("source").dispatchEvent(new Event("input"));};
+$("uploadBtn").onclick=()=>$("uploadAsm").click();
+$("uploadAsm").addEventListener("change",async e=>{
+  const f=e.target.files && e.target.files[0];
+  if(!f) return;
+  try {
+    // Load the selected file as text regardless of its extension. Assembly source
+    // commonly uses .s/.S/.asm, but .txt and other plain-text files are supported too.
+    const buffer=await f.arrayBuffer();
+    const bytes=new Uint8Array(buffer);
+    // Reject likely binary files rather than filling the editor with unreadable characters.
+    const sample=bytes.slice(0,Math.min(bytes.length,8192));
+    let suspicious=0;
+    for(const b of sample){ if(b===0 || (b<9) || (b>13 && b<32)) suspicious++; }
+    if(sample.length && suspicious/sample.length>0.02){
+      throw new Error("This appears to be a binary file. Please choose a text-based assembly/source file such as .s, .asm, or .txt.");
+    }
+    let textContent=new TextDecoder("utf-8",{fatal:false}).decode(buffer);
+    textContent=textContent.replace(/^\\uFEFF/,"");
+    $("source").value=textContent;
+    $("source").dispatchEvent(new Event("input"));
+    $("status").textContent=`Loaded ${f.name}. Click Assemble to check whether it contains supported assembly syntax.`;
+    $("status").classList.remove("error");
+  } catch(err) {
+    alert(err.message || "Could not open this file as text.");
+  } finally {
+    e.target.value="";
+  }
+});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tabbody").forEach(x=>x.classList.toggle("active",x.id==="tab-"+b.dataset.tab));}));
+function num(s){s=String(s).trim();if(/^[-+]?0x/i.test(s))return Number(s);if(/^[-+]?0b/i.test(s))return Number(s);if(/^[-+]?\d+$/.test(s))return Number(s);throw Error("Invalid number: "+s);}
+function reg(s){let t=s.trim().toLowerCase();const a={zero:0,ra:1,sp:2,gp:3,tp:4,t0:5,t1:6,t2:7,s0:8,fp:8,s1:9,a0:10,a1:11,a2:12,a3:13,a4:14,a5:15,a6:16,a7:17,s2:18,s3:19,s4:20,s5:21,s6:22,s7:23,s8:24,s9:25,s10:26,s11:27,t3:28,t4:29,t5:30,t6:31};if(/^x\d+$/.test(t)){let n=+t.slice(1);if(n<=31)return n;throw Error("Register out of range: "+s);}if(t in a)return a[t];throw Error("Unknown register: "+s);}
+function argsOf(s){let out=[],v="",d=0;for(let c of s){if(c==="(")d++;if(c===")")d--;if(c===","&&d===0){out.push(v.trim());v="";}else v+=c;}if(v.trim())out.push(v.trim());return out;}
+function memArg(s){let m=s.match(/^(.+?)\s*\(\s*([^)]+)\s*\)$/);if(!m)throw Error("Expected offset(register), e.g. 4(x2)");return {imm:num(m[1]),rs1:reg(m[2])};}
+function srange(n,b){if(!Number.isInteger(n)||n<-(2**(b-1))||n>2**(b-1)-1)throw Error(`${n} does not fit signed ${b}-bit immediate`);return n;}
+function urange(n,b){if(!Number.isInteger(n)||n<0||n>=2**b)throw Error(`${n} does not fit unsigned ${b}-bit value`);return n;}
+function renc(f7,r2,r1,f3,rd,op=0x33){return (((f7&127)<<25)|(r2<<20)|(r1<<15)|(f3<<12)|(rd<<7)|op)>>>0;}
+function ienc(im,r1,f3,rd,op=0x13){srange(im,12);return ((((im&4095)<<20)|(r1<<15)|(f3<<12)|(rd<<7)|op)>>>0);}
+function senc(im,r2,r1,f3){srange(im,12);let u=im&4095;return ((((u>>5)<<25)|(r2<<20)|(r1<<15)|(f3<<12)|((u&31)<<7)|0x23)>>>0);}
+function benc(im,r2,r1,f3){if(!Number.isInteger(im)||im%2||im< -4096||im>4094)throw Error("Branch offset must be even and between -4096 and 4094");let u=im&8191;return ((((u>>12&1)<<31)|(((u>>5)&63)<<25)|(r2<<20)|(r1<<15)|(f3<<12)|(((u>>1)&15)<<8)|(((u>>11)&1)<<7)|0x63)>>>0);}
+function uenc(im,rd,op){if(!Number.isInteger(im)||im< -524288||im>1048575)throw Error("U-type immediate must fit 20 bits");return ((((im&0xfffff)<<12)|(rd<<7)|op)>>>0);}
+function jenc(im,rd){if(!Number.isInteger(im)||im%2||im< -1048576||im>1048574)throw Error("JAL offset must be even and between -1048576 and 1048574");let u=im&0x1fffff;return ((((u>>20&1)<<31)|(((u>>1)&1023)<<21)|(((u>>11)&1)<<20)|(((u>>12)&255)<<12)|(rd<<7)|0x6f)>>>0);}
+function strip(s){return s.replace(/#.*$/,"").replace(/\/\/.*$/,"").replace(/;.*$/,"").trim();}
+function assemble(src,base){
+ const lines=src.split(/\r?\n/),items=[],labels={},errors=[];let pc=base;
+ for(let i=0;i<lines.length;i++){let t=strip(lines[i]);if(!t)continue;try{
+  while(true){let m=t.match(/^([A-Za-z_.$][\w.$]*):/);if(!m)break;if(m[1] in labels)throw Error("Duplicate label "+m[1]);labels[m[1]]=pc;t=t.slice(m[0].length).trim();if(!t)break;}
+  if(!t)continue;
+  if(t.startsWith(".")){let m=t.match(/^(\S+)\s*(.*)$/),d=m[1].toLowerCase(),v=(m[2]||"").trim();if([".text",".data",".globl",".global",".type",".size",".section",".option"].includes(d))continue;
+   if(d===".align"||d===".balign"){let n=num(v);if(d===".align")n=2**n;if(n<1||n>4096)throw Error("Bad alignment");while(pc%n){items.push({pc,word:0,assembly:".padding",line:i+1,format:"DATA"});pc++;}continue;}
+   if(d===".org"){let dest=num(v);if(dest<pc)throw Error(".org cannot move backwards");while(pc<dest){items.push({pc,word:0,assembly:".org padding",line:i+1,format:"DATA"});pc++;}continue;}
+   if([".word",".4byte",".half",".2byte",".byte"].includes(d)){for(let x of argsOf(v)){let w=num(x);let size=(d===".word"||d===".4byte")?4:(d===".half"||d===".2byte")?2:1;items.push({pc,word:w>>>0,assembly:t,line:i+1,format:"DATA"});pc+=size;}continue;}
+   if(d===".zero"||d===".space"){let n=num(v);if(n<0||n>100000)throw Error("Invalid size");for(let j=0;j<n;j++){items.push({pc,word:0,assembly:t,line:i+1,format:"DATA"});pc++;}continue;}
+   throw Error("Unsupported directive "+d);
+  }
+  let m=t.match(/^(\S+)\s*(.*)$/),op=m[1].toLowerCase(),a=argsOf(m[2]);
+  if(op==="nop"){op="addi";a=["x0","x0","0"]}if(op==="mv"){op="addi";a=[a[0],a[1],"0"]}if(op==="j"){op="jal";a=["x0",a[0]]}if(op==="jr"){op="jalr";a=["x0","0("+a[0]+")"]}if(op==="ret"){op="jalr";a=["x0","0(ra)"]}if(op==="beqz"){op="beq";a=[a[0],"x0",a[1]]}if(op==="bnez"){op="bne";a=[a[0],"x0",a[1]]}
+  if(op==="li"){if(a.length!==2)throw Error("li expects rd, immediate");let n=num(a[1]);if(n< -2048||n>2047)throw Error("li currently supports only -2048..2047");op="addi";a=[a[0],"x0",String(n)];}
+  items.push({pc,op,args:a,assembly:t,line:i+1});pc+=4;
+ }catch(e){errors.push(`Line ${i+1}: ${e.message}`)}}
+ if(errors.length)return {items,labels,errors};
+ for(let it of items){if(!it.op)continue;try{it.word=encode(it,labels);it.format=fmt(it.op);it.hex=it.word.toString(16).toUpperCase().padStart(8,"0");it.binary=it.word.toString(2).padStart(32,"0");}catch(e){errors.push(`Line ${it.line}: ${e.message}`)}}
+ return {items,labels,errors};
+}
+function encode(it,labels){let {op,args:a,pc}=it,rd,r1,r2,im;const r={add:[0,0],sub:[32,0],sll:[0,1],slt:[0,2],sltu:[0,3],xor:[0,4],srl:[0,5],sra:[32,5],or:[0,6],and:[0,7]};
+ if(op in r){if(a.length!==3)throw Error(op+" expects rd, rs1, rs2");return renc(r[op][0],reg(a[2]),reg(a[1]),r[op][1],reg(a[0]));}
+ const ii={addi:0,slti:2,sltiu:3,xori:4,ori:6,andi:7,slli:1,srli:5,srai:5};if(op in ii){if(a.length!==3)throw Error(op+" expects rd, rs1, immediate");rd=reg(a[0]);r1=reg(a[1]);im=num(a[2]);if(["slli","srli","srai"].includes(op)){urange(im,5);let f7=op==="srai"?32:0;return (((f7<<25)|(im<<20)|(r1<<15)|(ii[op]<<12)|(rd<<7)|0x13)>>>0);}return ienc(im,r1,ii[op],rd);}
+ const loads={lb:0,lh:1,lw:2,lbu:4,lhu:5};if(op in loads){if(a.length!==2)throw Error(op+" expects rd, offset(rs1)");rd=reg(a[0]);({imm:im,rs1:r1}=memArg(a[1]));return ienc(im,r1,loads[op],rd,3);}
+ const stores={sb:0,sh:1,sw:2};if(op in stores){if(a.length!==2)throw Error(op+" expects rs2, offset(rs1)");r2=reg(a[0]);({imm:im,rs1:r1}=memArg(a[1]));return senc(im,r2,r1,stores[op]);}
+ const br={beq:0,bne:1,blt:4,bge:5,bltu:6,bgeu:7};if(op in br){if(a.length!==3)throw Error(op+" expects rs1, rs2, label/offset");r1=reg(a[0]);r2=reg(a[1]);im=Object.hasOwn(labels,a[2])?labels[a[2]]-pc:num(a[2]);return benc(im,r2,r1,br[op]);}
+ if(op==="jal"){if(a.length===1){rd=1;im=Object.hasOwn(labels,a[0])?labels[a[0]]-pc:num(a[0]);}else if(a.length===2){rd=reg(a[0]);im=Object.hasOwn(labels,a[1])?labels[a[1]]-pc:num(a[1]);}else throw Error("jal expects label or rd, label");return jenc(im,rd);}
+ if(op==="jalr"){if(a.length===2){rd=reg(a[0]);({imm:im,rs1:r1}=memArg(a[1]));}else if(a.length===3){rd=reg(a[0]);r1=reg(a[1]);im=num(a[2]);}else throw Error("jalr expects rd, offset(rs1)");return ienc(im,r1,0,rd,0x67);}
+ if(op==="lui"||op==="auipc"){if(a.length!==2)throw Error(op+" expects rd, immediate");return uenc(num(a[1]),reg(a[0]),op==="lui"?0x37:0x17);}
+ if(op==="fence")return 0x0000000f;if(op==="ecall")return 0x00000073;if(op==="ebreak")return 0x00100073;throw Error("Unsupported instruction: "+op);
+}
+function fmt(op){if(["add","sub","sll","slt","sltu","xor","srl","sra","or","and"].includes(op))return "R";if(["addi","slti","sltiu","xori","ori","andi","slli","srli","srai","lb","lh","lw","lbu","lhu","jalr"].includes(op))return "I";if(["sb","sh","sw"].includes(op))return "S";if(["beq","bne","blt","bge","bltu","bgeu"].includes(op))return "B";if(op==="jal")return "J";if(["lui","auipc"].includes(op))return "U";return "SYSTEM";}
+function fields(it){let w=it.word>>>0,f=it.format;if(f==="R")return `funct7=${(w>>>25).toString(2).padStart(7,"0")} rs2=${w>>>20&31} rs1=${w>>>15&31} funct3=${(w>>>12&7).toString(2).padStart(3,"0")} rd=${w>>>7&31} opcode=${(w&127).toString(2).padStart(7,"0")}`;if(f==="I")return `imm=${(w>>>20).toString(2).padStart(12,"0")} rs1=${w>>>15&31} funct3=${w>>>12&7} rd=${w>>>7&31} opcode=${(w&127).toString(2).padStart(7,"0")}`;if(f==="S")return `imm[11:5]=${w>>>25&127} rs2=${w>>>20&31} rs1=${w>>>15&31} funct3=${w>>>12&7} imm[4:0]=${w>>>7&31}`;if(f==="B")return `branch offset bits distributed across 31, 30:25, 11:8 and 7; rs1=${w>>>15&31}, rs2=${w>>>20&31}, funct3=${w>>>12&7}`;if(f==="U")return `imm[31:12]=${(w>>>12).toString(2).padStart(20,"0")} rd=${w>>>7&31} opcode=${w&127}`;if(f==="J")return `JAL offset bits distributed across 31, 30:21, 20 and 19:12; rd=${w>>>7&31}`;return "system/data";}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function base(){let v=num($("baseAddress").value);if(!Number.isInteger(v)||v<0||v>0xffffffff)throw Error("Base address must be between 0 and 0xFFFFFFFF");return v;}
+function show(res){const ok=!res.errors.length&&res.items.every(x=>x.word!==undefined);$("status").className="status "+(ok?"good":"bad");$("status").textContent=ok?`Assembled ${res.items.length} entries, ${Object.keys(res.labels).length} labels. ${baseSafe()===0?"Ready to export.":"Set base address to 0 for your current Verilog instruction memory."}`:`Assembly failed: ${res.errors.length} error(s). Open the Errors tab.`;$("messages").textContent=res.errors.length?res.errors.join("\n"):"No errors.";
+ let it=res.items.filter(x=>x.word!==undefined);$("machineRows").innerHTML=it.length?it.map(x=>`<tr><td><code>0x${(x.pc>>>0).toString(16).toUpperCase().padStart(8,"0")}</code></td><td><code class="hex">${x.word.toString(16).toUpperCase().padStart(8,"0")}</code></td><td>${esc(x.assembly||".data")}</td><td>${x.line||"—"}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">No output.</td></tr>`;
+ $("binaryRows").innerHTML=it.length?it.map(x=>`<tr><td><code>0x${(x.pc>>>0).toString(16).toUpperCase().padStart(8,"0")}</code></td><td><code>${x.binary||x.word.toString(2).padStart(32,"0")}</code></td><td>${x.format||"DATA"}</td><td>${esc(fields(x))}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">No output.</td></tr>`;
+ let ls=Object.entries(res.labels).sort((a,b)=>a[1]-b[1]);$("labelRows").innerHTML=ls.length?ls.map(([n,v])=>`<tr><td><code>${esc(n)}</code></td><td><code>0x${(v>>>0).toString(16).toUpperCase().padStart(8,"0")}</code> (${v})</td></tr>`).join(""):`<tr><td colspan="2" class="empty">No labels.</td></tr>`;
+ $("memOutput").value=ok?res.items.map(x=>x.word.toString(16).toUpperCase().padStart(8,"0")).join("\n"):"";
+ ["copyHexBtn","downloadMemBtn","downloadLstBtn","copyMemBtn","downloadHexBtn"].forEach(id=>$(id).disabled=!ok);lastResult=ok?res:null;updateVivadoButton();
+}
+function baseSafe(){try{return base()}catch(e){return 0}}
+function updateVivadoButton(){ $("sendVivadoBtn").disabled=!(lastResult && $("memOutput").value.trim()); }
+async function bridgeRequest(path, body=null){
+  const root=$("bridgeUrl").value.trim().replace(/\/$/,"");
+  const opts={method:body?"POST":"GET",headers:{"Content-Type":"application/json"}};
+  if(body) opts.body=JSON.stringify(body);
+  const response=await fetch(root+path,opts);
+  const data=await response.json().catch(()=>({ok:false,message:"Connector returned a non-JSON response."}));
+  if(!response.ok || data.ok===false) throw new Error(data.message||("HTTP "+response.status));
+  return data;
+}
+$("testVivadoBtn").onclick=async()=>{
+  const s=$("vivadoStatus");s.className="";s.textContent="Testing local connector...";
+  try{const d=await bridgeRequest("/health");s.className="vivadoStatusGood";s.textContent="Connected to Windows connector. "+(d.message||"Ready.");}
+  catch(e){s.className="vivadoStatusBad";s.textContent="Connection failed: "+e.message+"\\nStart vivado_bridge.py and check that it is running on 127.0.0.1:8765.";}
+};
+$("sendVivadoBtn").onclick=async()=>{
+  if(!lastResult){alert("Source changed or no valid assembly. Click Assemble first.");return;}
+  if(base()!==0){alert("Set Base address to 0 before sending to this Verilog instruction memory.");return;}
+  const s=$("vivadoStatus"),btn=$("sendVivadoBtn");
+  btn.disabled=true;
+  s.className="";
+  s.textContent="Writing latest machine code and waiting for Vivado simulation...";
+  try{
+    // Send the exact assembled words, with EBREAK appended so the educational
+    // CPU can reach a known end-of-program instruction.
+    const words=$("memOutput").value.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    const last=words.length ? words[words.length-1].toUpperCase() : "";
+    let addedHalt=false;
+    if(last!=="00100073" && last!=="00000073"){
+      words.push("00100073");
+      addedHalt=true;
+    }
+    const d=await bridgeRequest("/program",{mem:words.join("\n")+"\n",source:$("source").value});
+    s.className="vivadoStatusGood";
+    s.textContent=(d.message||"program.mem updated.")+
+      (addedHalt?" EBREAK was appended to the Vivado program.":"")+
+      " If registers do not change, verify Vivado reads the same program.mem path shown by the Python bridge.";
+  }catch(e){
+    s.className="vivadoStatusBad";
+    s.textContent="Could not update/run: "+e.message;
+  }finally{
+    updateVivadoButton();
+  }
+}
+
+$("assembleBtn").onclick=()=>{try{show(assemble($("source").value,base()))}catch(e){show({items:[],labels:{},errors:[e.message]})}};
+async function copyText(t){try{await navigator.clipboard.writeText(t);$("status").textContent="Copied to clipboard.";}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=document.execCommand("copy");ta.remove();$("status").textContent=ok?"Copied to clipboard.":"Clipboard blocked; select and copy manually.";}}
+function download(name,text){let u=URL.createObjectURL(new Blob([text],{type:"text/plain"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$("copyHexBtn").onclick=()=>lastResult&&copyText(lastResult.items.map(x=>x.word.toString(16).toUpperCase().padStart(8,"0")).join("\n"));
+$("copyMemBtn").onclick=()=>copyText($("memOutput").value);
+$("selectMemBtn").onclick=()=>{$("memOutput").focus();$("memOutput").select()};
+$("downloadMemBtn").onclick=()=>download("program.mem",$("memOutput").value);
+$("downloadHexBtn").onclick=()=>download("program.hex",$("memOutput").value);
+$("downloadLstBtn").onclick=()=>lastResult&&download("program.lst",lastResult.items.map(x=>`${(x.pc>>>0).toString(16).toUpperCase().padStart(8,"0")}  ${x.word.toString(16).toUpperCase().padStart(8,"0")}  ${x.assembly||".data"}  # line ${x.line||"-"}`).join("\n"));
+$("source").value=example;updateLines();
+</script>
+</body>
+</html>

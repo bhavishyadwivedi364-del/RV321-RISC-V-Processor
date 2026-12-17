@@ -1,0 +1,1 @@
+risc-v, riscv, rv32i, verilog, fpga, vivado, xilinx, spartan-7, cpu-design, computer-architecture, assembly-language, hardware-design, digital-design, processor

@@ -1,0 +1,21 @@
+# Vivado generated and local cache files
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.jou
+*.log
+*.wdb
+*.vcd
+*.str
+*.backup
+*.backup.*
+*.dcp
+*.rpt.tmp
+# Python
+__pycache__/
+*.py[cod]
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
