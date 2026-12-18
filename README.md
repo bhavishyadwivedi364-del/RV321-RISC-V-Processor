@@ -335,43 +335,35 @@ This section presents the processor architecture, design documentation, assemble
 
 The project overview infographic presents the processor architecture, technical specifications, major design components, supported instruction formats, and key features.
 
-\<p align="center">   \<img src="./docs/images/rv321_processor_overview\.png" alt="RV321 Processor Overview" width="100%"> \</p>
+![RV321 Processor Overview](docs/images/rv321_processor_overview.png)
 
 ### 2. Full RV32I Single-Cycle Processor Microarchitecture
 
 The microarchitecture diagram illustrates the complete modular processor datapath and the interaction between its major functional units.
 
-\<p align="center">   \<img src="./docs/images/rv321_full_rv32i_microarchitecture.png" alt="RV321 Full RV32I Processor Microarchitecture" width="100%"> \</p>
+![RV321 Full RV32I Processor Microarchitecture](docs/images/rv321_full_rv32i_microarchitecture.png)
 
 ### 3. RV321 Assembler Interface and Python Integration
 
 The browser-based RV321 Assembler provides an interface for writing assembly instructions and generating the corresponding machine code.
 
-The integration screenshot documents the assembler and Python communication workflow.
+The following screenshot documents the assembler and Python communication workflow.
 
-\<p align="center">   \<img src="./docs/images/assembler_python_connected.png" alt="RV321 Assembler and Python Bridge Integration" width="90%"> \</p>
+![RV321 Assembler and Python Bridge Integration](docs/images/assembler_python_connected.png)
 
 ### 4. Vivado Tcl Listener
 
 The Tcl listener runs within the Vivado environment and receives communication from the Python bridge, enabling the assembler-to-Vivado workflow.
 
-\<p align="center">
-&#x20; \<img src="./docs/images/vivado_tcl_listener.png" alt="Vivado Tcl Listener" width="90%">
-\</p>
+![Vivado Tcl Listener](docs/images/vivado_tcl_listener.png)
 
 ### 5. RV321 Processor Architecture Demonstration Video
 
 This video presents the internal architecture and organization of the RV321 RISC-V processor, complementing the architecture diagram and Verilog implementation.
 
-\<p align="center">
-&#x20; \<a href="./docs/videos/rv321_architecture_demo.mp4">
-&#x20;   \<img src="./docs/images/rv321_full_rv32i_microarchitecture.png" alt="Watch RV321 Processor Architecture Demonstration" width="85%">
-&#x20; \</a>
-\</p>
+[![RV321 Processor Architecture Demonstration](docs/images/rv321_full_rv32i_microarchitecture.png)](docs/videos/rv321_architecture_demo.mp4)
 
-\<p align="center">
-&#x20; \*\*▶ \<a href="./docs/videos/rv321_architecture_demo.mp4">Watch RV321 Processor Architecture Demonstration (MP4)\</a>\*\*
-\</p>
+**▶ [Watch RV321 Processor Architecture Demonstration (MP4)](docs/videos/rv321_architecture_demo.mp4)**
 
 ### 6. Vivado RTL Simulation Demonstration
 
@@ -379,46 +371,25 @@ This video demonstrates the full modular RV32I processor operating in the Xilinx
 
 It provides a practical view of the processor simulation workflow and complements the RTL source code and microarchitecture documentation.
 
-\<p align="center">
-&#x20; \<a href="./docs/videos/rv321_vivado_hardware_demo.mp4">
-&#x20;   \<img src="./docs/images/rv321_processor_overview\.png" alt="Watch RV321 Vivado Simulation Demonstration" width="85%">
-&#x20; \</a>
-\</p>
+[![RV321 Vivado Simulation Demonstration](docs/images/rv321_processor_overview.png)](docs/videos/rv321_vivado_hardware_demo.mp4)
 
-\<p align="center">
-&#x20; \*\*▶ \<a href="./docs/videos/rv321_vivado_hardware_demo.mp4">Watch RV321 Vivado RTL Simulation Demonstration (MP4)\</a>\*\*
-\</p>
+**▶ [Watch RV321 Vivado RTL Simulation Demonstration (MP4)](docs/videos/rv321_vivado_hardware_demo.mp4)**
 
 ### 7. Physical Spartan-7 FPGA Implementation
 
 The following photographs document the physical FPGA setup and hardware testing of the RISC-V Lite processor.
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td align="center">\<strong>Hardware Demonstration 1\</strong>\</td>
-&#x20;   \<td align="center">\<strong>Hardware Demonstration 2\</strong>\</td>
-&#x20;   \<td align="center">\<strong>Hardware Demonstration 3\</strong>\</td>
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td align="center">
-&#x20;     \<img src="./docs/images/hardware_board_video1.jpg" alt="Spartan-7 Hardware Setup 1" width="100%">
-&#x20;   \</td>
-&#x20;   \<td align="center">
-&#x20;     \<img src="./docs/images/hardware_board_video2.jpg" alt="Spartan-7 Hardware Setup 2" width="100%">
-&#x20;   \</td>
-&#x20;   \<td align="center">
-&#x20;     \<img src="./docs/images/hardware_board_video3.jpg" alt="Spartan-7 Hardware Setup 3" width="100%">
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
+| Hardware Demonstration 1 | Hardware Demonstration 2 | Hardware Demonstration 3 |
+|---|---|---|
+| ![Hardware Setup 1](docs/images/hardware_board_video1.jpg) | ![Hardware Setup 2](docs/images/hardware_board_video2.jpg) | ![Hardware Setup 3](docs/images/hardware_board_video3.jpg) |
 
 ### 8. Original Physical FPGA Hardware Demonstration Videos
 
 The following recordings document the physical testing of the RISC-V Lite implementation on the Spartan-7 FPGA.
 
-- [▶ Watch Physical Hardware Demonstration 1](./docs/hardware_videos/hardware_test_01.mp4)
-- [▶ Watch Physical Hardware Demonstration 2](./docs/hardware_videos/hardware_test_02.mp4)
-- [▶ Watch Physical Hardware Demonstration 3](./docs/hardware_videos/hardware_test_03.mp4)
+- ▶ [Watch Physical Hardware Demonstration 1](docs/hardware_videos/hardware_test_01.mp4)
+- ▶ [Watch Physical Hardware Demonstration 2](docs/hardware_videos/hardware_test_02.mp4)
+- ▶ [Watch Physical Hardware Demonstration 3](docs/hardware_videos/hardware_test_03.mp4)
 
 ---
 
