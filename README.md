@@ -4,25 +4,47 @@
 
 RV321 brings together processor architecture, RTL design, instruction encoding, FPGA implementation, and hardware experimentation. This repository preserves both processor projects as separate designs and includes the assembler-to-Vivado workflow and physical FPGA demonstration videos.
 
-<p align="center">
-  <img src="docs/images/assembler_python_connected.png" alt="RV321 Assembler website connected to the local Python bridge" width="900">
-</p>
+\<p align="center">
+&#x20; \<img src="docs/images/assembler_python_connected.png" alt="RV321 Assembler website connected to the local Python bridge" width="900">
+\</p>
 
-<p align="center">
-  <b>Assembly → Machine Code → program.mem → Vivado Simulation</b>
-</p>
+\<p align="center">
+&#x20; \<b>Assembly → Machine Code → program.mem → Vivado Simulation\</b>
+\</p>
 
 ---
 
 ## Project at a glance
 
-| Component | Description |
-|---|---|
-| **Full RV32I CPU** | Modular 32-bit single-cycle processor written in Verilog |
+| Component                   | Description                                                |
+| --------------------------- | ---------------------------------------------------------- |
+| **Full RV32I CPU**          | Modular 32-bit single-cycle processor written in Verilog   |
 | **RISC-V Lite / Spartan-7** | Separate compact processor project with switch and LED I/O |
-| **RV321 Assembler** | Browser-based assembly-to-machine-code converter |
-| **Vivado integration** | Local Python HTTP bridge and Vivado Tcl socket listener |
-| **Hardware evidence** | Three original recordings of physical FPGA board interaction |
+| **RV321 Assembler**         | Browser-based assembly-to-machine-code converter           |
+| **Vivado integration**      | Local Python HTTP bridge and Vivado Tcl socket listener    |
+| **Hardware evidence**       | Original recordings of physical FPGA board interaction     |
+
+---
+
+## RV321 Processor Overview & Microarchitecture
+
+### 1. Processor Overview
+
+The following infographic presents the RV321 single-cycle processor architecture, technical specifications, implemented Verilog modules, supported RV32I instruction formats, and key design features.
+
+\<p align="center">
+&#x20; \<img src="docs/images/rv321_processor_overview\.png" alt="RV321 Single-Cycle Processor Overview and Technical Specifications" width="100%">
+\</p>
+
+### 2. Single-Cycle RV32I CPU Microarchitecture
+
+The microarchitecture diagram illustrates the processor datapath, control unit, register file, ALU, instruction memory, data memory, and next-PC selection logic.
+
+\<p align="center">
+&#x20; \<img src="docs/images/rv321_full_rv32i_microarchitecture.png" alt="RV321 Full RV32I Single-Cycle CPU Microarchitecture" width="100%">
+\</p>
+
+---
 
 ## Two separate processor implementations
 
@@ -30,9 +52,9 @@ These projects are intentionally kept independent. They target different FPGA pa
 
 ### 1. Full modular RV32I single-cycle CPU
 
-<p align="center">
-  <img src="docs/images/vivado_tcl_listener.png" alt="Vivado Tcl Console with the RV321 bridge listener active" width="900">
-</p>
+\<p align="center">
+&#x20; \<img src="docs/images/vivado_tcl_listener.png" alt="Vivado Tcl Console with the RV321 bridge listener active" width="900">
+\</p>
 
 - **Top module:** `riscv_single_cycle_top`
 - **Vivado project:** [`riscv_single_cycle.xpr`](projects/full_rv32i_cpu/riscv_single_cycle/riscv_single_cycle.xpr)
@@ -47,9 +69,7 @@ The RTL is separated into modules for the program counter, instruction memory an
 
 ### 2. RISC-V Lite — Spartan-7 implementation
 
-<p align="center">
-  <img src="docs/images/hardware_board_video2.jpg" alt="FPGA board during the physical RISC-V Lite demonstration" width="760">
-</p>
+\<p align="center">   \<img src="docs/images/hardware_board_video2.jpg" alt="FPGA board during the physical RISC-V Lite demonstration" width="760"> \</p>
 
 - **Top module:** `riscv_lite_top`
 - **Vivado project:** [`riscv_lite_spartan7.xpr`](projects/spartan7_lite/riscv_lite_spartan7.xpr)
@@ -69,6 +89,7 @@ The repository includes the original physical hardware demonstration recordings.
 The integrated website is [`rv321_assembler_vivado.html`](assembler_vivado_bridge/rv321_assembler_vivado.html).
 
 It provides:
+
 - Assembly source editor
 - RV32I instruction encoding and hexadecimal machine-code output
 - Binary-field and label views
@@ -102,11 +123,11 @@ Expected 32-bit machine-code words:
 
 The assembler's Vivado-send workflow adds an EBREAK word when required by the integrated version. Confirm the generated memory contents before running a new program.
 
+---
+
 ## Website → Python → Vivado
 
-<p align="center">
-  <img src="docs/images/assembler_python_connected.png" alt="Assembler showing a successful local Python connector test" width="900">
-</p>
+\<p align="center">   \<img src="docs/images/assembler_python_connected.png" alt="Assembler showing a successful local Python connector test" width="900"> \</p>
 
 The local integration uses two loopback-only connections:
 
@@ -154,37 +175,69 @@ The console should report that the bridge is listening on `127.0.0.1:8766`.
 
 ---
 
-## Physical FPGA demonstration
+## Vivado Processor Demonstration
+
+The following recording showcases the RV321 processor development and verification workflow in AMD/Xilinx Vivado.
+
+\<p align="center">   \<a href="docs/videos/rv321_vivado_hardware_demo.mp4">     \<img src="docs/images/rv321_processor_overview\.png" alt="RV321 Processor Vivado Demonstration" width="85%">   \</a> \</p>
+
+[**▶ Watch RV321 Vivado Processor Demonstration (MP4)**](docs/videos/rv321_vivado_hardware_demo.mp4)
+
+---
+
+## Physical FPGA Demonstration
 
 Three original videos supplied with the project are included in [`docs/hardware_videos/`](docs/hardware_videos/).
 
-| Recording | Preview | Video |
-|---|---|---|
-| Hardware demonstration 1 | ![FPGA board still 1](docs/images/hardware_board_video1.jpg) | [Watch MP4](docs/hardware_videos/hardware_test_01.mp4) |
-| Hardware demonstration 2 | ![FPGA board still 2](docs/images/hardware_board_video2.jpg) | [Watch MP4](docs/hardware_videos/hardware_test_02.mp4) |
-| Hardware demonstration 3 | ![FPGA board still 3](docs/images/hardware_board_video3.jpg) | [Watch MP4](docs/hardware_videos/hardware_test_03.mp4) |
+| Recording                | Preview | Video                                                  |
+| ------------------------ | ------- | ------------------------------------------------------ |
+| Hardware demonstration 1 |         | [Watch MP4](docs/hardware_videos/hardware_test_01.mp4) |
+| Hardware demonstration 2 |         | [Watch MP4](docs/hardware_videos/hardware_test_02.mp4) |
+| Hardware demonstration 3 |         | [Watch MP4](docs/hardware_videos/hardware_test_03.mp4) |
 
 These recordings are included as project evidence. They show the FPGA board and user interaction with its switches, LEDs, and seven-segment displays. Refer to the videos for the complete sequence rather than inferring specific register values from a still frame.
+
+---
 
 ## Repository structure
 
 ```text
 RV321_RISC-V_Processor/
+│
 ├── projects/
 │   ├── full_rv32i_cpu/          # Modular single-cycle RV32I CPU
 │   └── spartan7_lite/            # Separate Spartan-7 Lite design
+│
 ├── assembler_vivado_bridge/
 │   ├── rv321_assembler_vivado.html
 │   ├── vivado_bridge.py
 │   └── vivado_gui_bridge.tcl
+│
 ├── examples/
 │   ├── test_program.s
 │   └── test_program.mem
+│
 └── docs/
     ├── images/
+    │   ├── rv321_processor_overview.png
+    │   ├── rv321_full_rv32i_microarchitecture.png
+    │   ├── rv321_full_rv32i_microarchitecture.svg
+    │   ├── hardware_board_video1.jpg
+    │   ├── hardware_board_video2.jpg
+    │   └── hardware_board_video3.jpg
+    │
+    ├── videos/
+    │   └── rv321_vivado_hardware_demo.mp4
+    │
     ├── hardware_videos/
+    │   ├── hardware_test_01.mp4
+    │   ├── hardware_test_02.mp4
+    │   └── hardware_test_03.mp4
+    │
     └── reports/
 ```
+
+---
 
 ## Tools and technologies
 
@@ -197,6 +250,8 @@ RV321_RISC-V_Processor/
 - Tcl
 - Behavioral simulation and physical FPGA experimentation
 
+---
+
 ## Getting started
 
 1. Clone or download this repository.
@@ -207,6 +262,8 @@ RV321_RISC-V_Processor/
 
 Vivado-generated caches and temporary run folders are excluded from this GitHub package. Vivado can regenerate them locally.
 
+---
+
 ## Notes for contributors and reviewers
 
 - Keep `full_rv32i_cpu` and `spartan7_lite` separate; they are not interchangeable project builds.
@@ -216,6 +273,6 @@ Vivado-generated caches and temporary run folders are excluded from this GitHub 
 
 ---
 
-<p align="center">
-  <b>RV321 — Exploring processor design from assembly language to FPGA hardware.</b>
-</p>
+\<p align="center">
+&#x20; \<b>RV321 — Exploring processor design from assembly language to FPGA hardware.\</b>
+\</p>
